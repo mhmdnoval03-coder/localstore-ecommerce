@@ -1,0 +1,8 @@
+.env
+.env.*
+config/*.local.php
+*.log
+*.bak
+.vscode/
+uploads/*
+!uploads/.gitkeep
