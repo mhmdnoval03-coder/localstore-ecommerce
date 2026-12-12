@@ -24,6 +24,7 @@ $rows = $st->fetchAll(); ?>
       <div class="harga mb-3"><?= rupiah($p['price']) ?></div>
       <div class="d-flex gap-2 mt-auto">
         <a class="btn btn-sm btn-nila flex-fill" href="product.php?id=<?= (int)$p['id'] ?>">Detail</a>
+        <form method="post" action="cart.php" class="flex-fill"><input type="hidden" name="action" value="add"><input type="hidden" name="id" value="<?= (int)$p['id'] ?>"><input type="hidden" name="qty" value="1"><button class="btn btn-sm btn-ls w-100">+ Keranjang</button></form>
       </div>
     </div>
   </div></div>
