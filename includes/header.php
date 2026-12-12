@@ -13,12 +13,5 @@
   <div class="collapse navbar-collapse" id="m"><ul class="navbar-nav ms-auto">
     <li class="nav-item"><a class="nav-link" href="<?= $base ?>index.php">Katalog</a></li>
     <li class="nav-item"><a class="nav-link" href="<?= $base ?>cart.php">Keranjang <span class="badge-cart"><?= cart_count() ?></span></a></li>
-    <?php if (is_admin()): ?>
-      <li class="nav-item"><a class="nav-link" href="<?= $base ?>admin/index.php">Dashboard</a></li>
-      <li class="nav-item"><a class="nav-link" href="<?= $base ?>admin/products.php">Produk</a></li>
-      <li class="nav-item"><a class="nav-link" href="<?= $base ?>admin/logout.php">Keluar</a></li>
-    <?php else: ?>
-      <li class="nav-item"><a class="nav-link" href="<?= $base ?>admin/login.php">Admin</a></li>
-    <?php endif; ?>
   </ul></div></div></nav>
 <main class="container py-4">
