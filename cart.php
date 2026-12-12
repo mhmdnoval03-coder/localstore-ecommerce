@@ -24,5 +24,6 @@ $title = 'Keranjang'; require 'includes/header.php';
 <?php endforeach; ?></tbody>
 <tfoot><tr><th colspan="3" class="text-end">Total</th><th colspan="2"><?= rupiah($total) ?></th></tr></tfoot></table>
 <button class="btn btn-outline-secondary">Perbarui jumlah</button>
+<a class="btn btn-ls" href="checkout.php">Lanjut checkout</a>
 </form>
 <?php endif; require 'includes/footer.php'; ?>
