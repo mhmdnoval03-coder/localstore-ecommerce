@@ -11,5 +11,9 @@ $v = product_visual($p['id']); ?>
   <div class="harga h3 my-2"><?= rupiah($p['price']) ?></div>
   <p class="text-secondary"><?= e($p['description']) ?></p>
   <p class="stok <?= $p['stock'] < 15 ? 'tipis' : '' ?>">Stok: <?= (int)$p['stock'] ?> tersedia</p>
+  <form method="post" action="cart.php" class="d-flex gap-2" style="max-width:340px">
+    <input type="hidden" name="action" value="add"><input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
+    <input class="form-control" style="width:90px" type="number" name="qty" value="1" min="1" max="<?= (int)$p['stock'] ?>" aria-label="Jumlah">
+    <button class="btn btn-ls flex-fill">Tambah ke keranjang</button></form>
 </div></div></div>
 <?php require 'includes/footer.php'; ?>
