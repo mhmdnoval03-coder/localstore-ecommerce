@@ -1,8 +1,18 @@
 <?php $title = 'Katalog'; require 'includes/header.php';
-$st = db()->query('SELECT * FROM products ORDER BY id');
+$q = trim($_GET['q'] ?? '');
+$st = db()->prepare('SELECT * FROM products WHERE name LIKE ? ORDER BY id');
+$st->execute(['%' . $q . '%']);
 $rows = $st->fetchAll(); ?>
+<?php if ($q === ''): ?>
+<section class="hero">
+  <h1>Produk UMKM Madiun, langsung dari tangan perajinnya</h1>
+  <p>Brem, bumbu pecel, kopi, madu, hingga batik cap. Pilih produk dan coba alur belanja simulasi.</p>
+  <a href="#katalog" class="btn btn-ls">Mulai belanja</a>
+</section>
+<?php endif; ?>
 <div id="katalog" class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
-  <h2 class="sec-title">Semua produk</h2>
+  <h2 class="sec-title"><?= $q === '' ? 'Semua produk' : 'Hasil pencarian: ' . e($q) ?></h2>
+  <form class="d-flex gap-2"><input class="form-control" name="q" placeholder="Cari produk" value="<?= e($q) ?>" aria-label="Cari produk"><button class="btn btn-nila">Cari</button></form>
 </div>
 <div class="row g-3">
 <?php foreach ($rows as $p): $v = product_visual($p['id']); ?>
@@ -17,6 +27,6 @@ $rows = $st->fetchAll(); ?>
       </div>
     </div>
   </div></div>
-<?php endforeach; if (!$rows) echo '<p>Belum ada produk.</p>'; ?>
+<?php endforeach; if (!$rows) echo '<p>Produk tidak ditemukan. Coba kata kunci lain.</p>'; ?>
 </div>
 <?php require 'includes/footer.php'; ?>
