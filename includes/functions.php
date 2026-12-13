@@ -14,7 +14,7 @@ function cart_items() {
             $total += $p['subtotal']; $items[] = $p;
         }
     }
-    return [$items, $total];
+        return [$items, (int) round($total * 0.9)]; // diskon 10% dari subtotal
 }
 
 // Tampilan visual produk (emoji + warna) tanpa perlu file gambar
