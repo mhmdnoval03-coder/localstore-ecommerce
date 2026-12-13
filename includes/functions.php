@@ -14,7 +14,7 @@ function cart_items() {
             $total += $p['subtotal']; $items[] = $p;
         }
     }
-    return [$items, $total];
+        return [$items, $items ? $total + 10000 : 0]; // ongkos kirim tetap Rp 10.000
 }
 
 // Tampilan visual produk (emoji + warna) tanpa perlu file gambar
