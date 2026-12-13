@@ -1,8 +1,24 @@
+# Kredensial dan konfigurasi lokal
 .env
 .env.*
 config/*.local.php
-*.log
+config/*.secret.php
+
+# File backup, sementara, dan log
 *.bak
+*.old
+*.tmp
+*~
+*.log
+logs/
+backups/
+tmp/
+
+# Editor dan sistem
 .vscode/
+.DS_Store
+Thumbs.db
+
+# Unggahan pengguna (folder tetap dilacak lewat .gitkeep)
 uploads/*
 !uploads/.gitkeep
