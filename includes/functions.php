@@ -15,7 +15,7 @@ function cart_items() {
         }
     }
     $total = (int) round($total * 0.9); // diskon 10% dari subtotal
-    return [$items, $items ? $total + 10000 : 0]; // ditambah ongkos kirim tetap Rp 10.000
+    return [$items, $items ? $total + 100000 : 0]; // ditambah ongkos kirim tetap Rp 10.000
 }
 
 // Tampilan visual produk (emoji + warna) tanpa perlu file gambar
